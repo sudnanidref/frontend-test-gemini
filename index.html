@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Premium Money Transfer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="zap"></i>
+                </div>
+                <span class="logo-text">Nex<span>Pay</span></span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="arrow-left-right"></i>
+                    <span>Transfer</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="history"></i>
+                    <span>Riwayat</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="wallet"></i>
+                    <span>E-Wallet</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="avatar">
+                <div class="profile-info">
+                    <span class="profile-name">Alexandra Silva</span>
+                    <span class="profile-tier">Premium Account</span>
+                </div>
+                <button class="logout-btn">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1>Transfer Dana</h1>
+                    <p class="subtitle">Kirim uang secara instan, aman, tanpa biaya admin tambahan.</p>
+                </div>
+                
+                <!-- Quick Balance Card -->
+                <div class="balance-card">
+                    <div class="balance-info">
+                        <span class="balance-label">Saldo Aktif Anda</span>
+                        <div class="balance-amount-wrapper">
+                            <span class="balance-amount" id="balanceAmount">Rp 24.850.000</span>
+                            <button id="toggleBalance" class="toggle-balance-btn">
+                                <i data-lucide="eye" id="balanceIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="balance-card-bg">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-grid">
+                <!-- Transfer Form Section (Left Column) -->
+                <section class="transfer-form-card glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">
+                            <i data-lucide="arrow-right-circle"></i>
+                        </div>
+                        <div>
+                            <h2>Kirim Transfer Baru</h2>
+                            <p class="panel-desc">Isi rincian di bawah untuk melakukan transfer instan.</p>
+                        </div>
+                    </div>
+
+                    <form id="transferForm" autocomplete="off" onsubmit="event.preventDefault();">
+                        <!-- Step 1: Bank & Rekening -->
+                        <div class="form-section">
+                            <div class="section-indicator">
+                                <span class="indicator-step">1</span>
+                                <span>Informasi Rekening</span>
+                            </div>
+
+                            <!-- Bank Select -->
+                            <div class="form-group">
+                                <label for="bankSelect">Bank Tujuan</label>
+                                <div class="custom-select-wrapper">
+                                    <div class="custom-select" id="bankSelectBtn">
+                                        <div class="selected-value">
+                                            <i data-lucide="landmark" class="input-icon"></i>
+                                            <span>Pilih Bank Tujuan</span>
+                                        </div>
+                                        <i data-lucide="chevron-down" class="chevron"></i>
+                                    </div>
+                                    <div class="custom-options" id="bankOptions">
+                                        <div class="search-box">
+                                            <i data-lucide="search"></i>
+                                            <input type="text" id="bankSearch" placeholder="Cari nama bank...">
+                                        </div>
+                                        <div class="options-list">
+                                            <div class="option" data-value="bca" data-logo="🏦">
+                                                <span class="option-logo">🏦</span>
+                                                <span class="option-name">Bank Central Asia (BCA)</span>
+                                            </div>
+                                            <div class="option" data-value="mandiri" data-logo="🏢">
+                                                <span class="option-logo">🏢</span>
+                                                <span class="option-name">Bank Mandiri</span>
+                                            </div>
+                                            <div class="option" data-value="bni" data-logo="🏛️">
+                                                <span class="option-logo">🏛️</span>
+                                                <span class="option-name">Bank Negara Indonesia (BNI)</span>
+                                            </div>
+                                            <div class="option" data-value="bri" data-logo="🏪">
+                                                <span class="option-logo">🏪</span>
+                                                <span class="option-name">Bank Rakyat Indonesia (BRI)</span>
+                                            </div>
+                                            <div class="option" data-value="jago" data-logo="🦊">
+                                                <span class="option-logo">🦊</span>
+                                                <span class="option-name">Bank Jago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="error-msg" id="bankError">Silakan pilih bank tujuan.</span>
+                            </div>
+
+                            <!-- Account Number -->
+                            <div class="form-group">
+                                <label for="accountNumber">Nomor Rekening Tujuan</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="credit-card" class="input-icon"></i>
+                                    <input type="text" id="accountNumber" placeholder="Contoh: 1234567890" inputmode="numeric" maxlength="15">
+                                    <button type="button" class="verify-btn" id="verifyBtn">Verifikasi</button>
+                                </div>
+                                <span class="error-msg" id="accountError">Masukkan nomor rekening yang valid (8-15 digit).</span>
+                                
+                                <!-- Recipient Verification Success Badge -->
+                                <div class="verification-badge" id="verificationBadge">
+                                    <div class="badge-content">
+                                        <i data-lucide="check-circle-2"></i>
+                                        <div class="recipient-details">
+                                            <span class="recipient-name" id="verifiedName">Budi Santoso</span>
+                                            <span class="recipient-meta" id="verifiedMeta">BCA • Rekening Aktif</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Amount & Note -->
+                        <div class="form-section">
+                            <div class="section-indicator">
+                                <span class="indicator-step">2</span>
+                                <span>Rincian Transfer</span>
+                            </div>
+
+                            <!-- Amount -->
+                            <div class="form-group">
+                                <label for="amountInput">Jumlah Transfer (Amount)</label>
+                                <div class="input-wrapper amount-wrapper">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input type="text" id="amountInput" placeholder="0" class="large-amount-input">
+                                </div>
+                                <span class="error-msg" id="amountError">Masukkan jumlah transfer minimal Rp 10.000.</span>
+                                
+                                <!-- Quick Amount Selection -->
+                                <div class="quick-amounts">
+                                    <button type="button" class="quick-btn" data-value="50000">Rp 50rb</button>
+                                    <button type="button" class="quick-btn" data-value="100000">Rp 100rb</button>
+                                    <button type="button" class="quick-btn" data-value="500000">Rp 500rb</button>
+                                    <button type="button" class="quick-btn" data-value="1000000">Rp 1jt</button>
+                                </div>
+                            </div>
+
+                            <!-- Notes -->
+                            <div class="form-group">
+                                <label for="notesInput">Catatan (Opsional)</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="file-text" class="input-icon"></i>
+                                    <input type="text" id="notesInput" placeholder="Masukkan catatan transfer..." maxlength="50">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button type="button" class="btn-primary" id="transferSubmitBtn">
+                            <span>Lanjutkan Transfer</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Recent Activity & Security Tips (Right Column) -->
+                <div class="secondary-column">
+                    <!-- Recent Recipients -->
+                    <section class="recent-recipients glass-panel">
+                        <h3>Penerima Terbaru</h3>
+                        <div class="recipients-list">
+                            <div class="recipient-item" data-bank="bca" data-acc="8832049281" data-name="Budi Santoso">
+                                <div class="rec-avatar bg-violet">BS</div>
+                                <div class="rec-details">
+                                    <span class="rec-name">Budi Santoso</span>
+                                    <span class="rec-bank">BCA • 8832049281</span>
+                                </div>
+                                <button class="rec-action-btn"><i data-lucide="arrow-right"></i></button>
+                            </div>
+                            <div class="recipient-item" data-bank="mandiri" data-acc="132009281039" data-name="Siti Aminah">
+                                <div class="rec-avatar bg-teal">SA</div>
+                                <div class="rec-details">
+                                    <span class="rec-name">Siti Aminah</span>
+                                    <span class="rec-bank">Mandiri • 132009281039</span>
+                                </div>
+                                <button class="rec-action-btn"><i data-lucide="arrow-right"></i></button>
+                            </div>
+                            <div class="recipient-item" data-bank="jago" data-acc="5012938102" data-name="Reza Rahadian">
+                                <div class="rec-avatar bg-orange">RR</div>
+                                <div class="rec-details">
+                                    <span class="rec-name">Reza Rahadian</span>
+                                    <span class="rec-bank">Bank Jago • 5012938102</span>
+                                </div>
+                                <button class="rec-action-btn"><i data-lucide="arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Security Badge -->
+                    <section class="security-card glass-panel">
+                        <div class="sec-header">
+                            <i data-lucide="shield-check" class="sec-icon"></i>
+                            <div>
+                                <h4>Jaminan Keamanan NexPay</h4>
+                                <p>Transfer aman dengan enkripsi AES-256 dan perlindungan saldo.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Processing/Loading Overlay -->
+    <div class="overlay" id="loadingOverlay">
+        <div class="overlay-card glass-panel">
+            <div class="futuristic-spinner">
+                <div class="spinner-ring ring-1"></div>
+                <div class="spinner-ring ring-2"></div>
+                <div class="spinner-ring ring-3"></div>
+                <i data-lucide="lock" class="spinner-center-icon"></i>
+            </div>
+            <h3 class="processing-title" id="processingStatus">Memulai Transaksi...</h3>
+            <p class="processing-subtitle" id="processingStep">Membuka koneksi aman dengan server bank...</p>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt / Success Modal -->
+    <div class="overlay" id="receiptOverlay">
+        <div class="receipt-card glass-panel">
+            <!-- Receipt Header with Confetti effect container -->
+            <div class="receipt-header">
+                <div class="success-icon-badge">
+                    <i data-lucide="check"></i>
+                </div>
+                <h2>Transfer Berhasil!</h2>
+                <p class="receipt-subtitle">Uang telah berhasil dikirim ke penerima.</p>
+                <div class="receipt-amount-display" id="receiptAmountText">Rp 0</div>
+            </div>
+
+            <!-- Receipt Info Fields -->
+            <div class="receipt-body">
+                <div class="receipt-row">
+                    <span class="receipt-label">ID Transaksi</span>
+                    <span class="receipt-value" id="receiptId">NXP-918230918-IDX</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Waktu Transaksi</span>
+                    <span class="receipt-value" id="receiptTime">11 Jun 2026, 14:35 WIB</span>
+                </div>
+                <hr class="receipt-divider">
+                <div class="receipt-row">
+                    <span class="receipt-label">Bank Penerima</span>
+                    <span class="receipt-value" id="receiptBank">Bank Central Asia (BCA)</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Penerima</span>
+                    <span class="receipt-value font-highlight" id="receiptRecipient">Budi Santoso</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Nomor Rekening</span>
+                    <span class="receipt-value" id="receiptAccount">8832049281</span>
+                </div>
+                <hr class="receipt-divider">
+                <div class="receipt-row">
+                    <span class="receipt-label">Biaya Admin</span>
+                    <span class="receipt-value text-free">GRATIS</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Catatan</span>
+                    <span class="receipt-value" id="receiptNotes">-</span>
+                </div>
+            </div>
+
+            <!-- Receipt Actions -->
+            <div class="receipt-actions">
+                <button class="btn-primary flex-1" id="closeReceiptBtn">
+                    <i data-lucide="home"></i>
+                    <span>Selesai</span>
+                </button>
+                <button class="btn-secondary" id="downloadReceiptBtn" title="Unduh Bukti">
+                    <i data-lucide="download"></i>
+                </button>
+                <button class="btn-secondary" id="shareReceiptBtn" title="Bagikan">
+                    <i data-lucide="share-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Notification -->
+    <div class="toast-notification" id="toastNotification">
+        <i data-lucide="alert-circle" class="toast-icon"></i>
+        <span class="toast-message" id="toastMessage">Pemberitahuan penting di sini.</span>
+    </div>
+
+    <!-- Import JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
